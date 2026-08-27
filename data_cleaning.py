@@ -122,10 +122,63 @@ locality_median = df.groupby("Locality")["Age_of_Property"].median()
 # print(locality_median)
 
 # 9. How is BHK distributed across cities?
-plt.hist(df["BHK"].dropna(), df["City"].dropna())
+'''bhk_city = pd.crosstab(df["BHK"], df["City"])
+bhk_city.plot(kind="bar", figsize=(10, 6))
 plt.title("BHK distributed across cities")
 plt.xlabel("BHK")
 plt.ylabel("Cities")
-plt.show()
+plt.show()'''
 
+# 10. What are the price trends for the top 5 most expensive localities?
+'''# locality_price = df.groupby("Locality")["Price_in_Lakhs"].idxmax()
+# print(locality_price)
 
+locality_price = df.groupby("Locality")["Price_in_Lakhs"].mean().sort_values(ascending=False).head(5)
+print(locality_price)
+locality_price.plot(kind="bar", figsize=(10, 6))
+plt.title("Price trends for the top 5 most expensive localities")
+plt.xlabel("Locality")
+plt.ylabel("Price")
+plt.show()'''
+
+# 11. How are numeric features correlated with each other?
+'''correlation = df.corr(numeric_only=True)
+sns.heatmap(correlation, annot=True, cmap="coolwarm", fmt=".2f")
+plt.show()'''
+
+# 12. How do nearby schools relate to price per sq ft?
+'''nearby_schools_price = df.groupby("Nearby_Schools")["Price_per_SqFt"].mean().sort_index()
+# print(nearby_schools_price)
+nearby_schools_price.plot(kind="bar", figsize=(10,6))
+plt.legend()
+plt.show()'''
+
+# 13. How do nearby hospitals relate to price per sq ft?
+'''nearby_hospital_price = df.groupby("Nearby_Hospitals")["Price_per_SqFt"].mean().sort_index()
+nearby_hospital_price.plot(kind="bar", figsize=(10, 6))
+plt.title("Nearby hospitals to Price per sqft")
+plt.show()'''
+
+# 14. How does price vary by furnished status?
+'''furniture_status_price = df.groupby("Furnished_Status")["Price_in_Lakhs"].mean().sort_index()
+# print(furniture_status_price)
+furniture_status_price.plot(kind="bar", figsize=(10,6))
+plt.title("Furnished status vs price")
+plt.xlabel("Furnished Status")
+plt.ylabel("Price")
+plt.show()'''
+
+# 15. How does price per sq ft vary by property facing direction?
+'''facing_price = df.groupby("Facing")["Price_in_Lakhs"].mean().sort_index()
+facing_price.plot(kind="bar", figsize=(7,5))
+plt.title("Property facing direction vs price")
+plt.xlabel("Property Facing")
+plt.ylabel("Price")
+plt.show()'''
+
+# 16. How many properties belong to each owner type?
+'''ownertype_count = df["Owner_Type"].value_counts()
+ownertype_count.plot(kind="bar", figsize=(7,5))
+plt.xlabel('Owner Type')
+plt.ylabel("Property Count")
+plt.show()'''
