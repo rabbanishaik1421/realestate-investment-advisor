@@ -11,6 +11,19 @@ from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
 from xgboost import XGBClassifier
+from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import Ridge
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.ensemble import GradientBoostingRegressor
+from sklearn.ensemble import RandomForestRegressor
+
+from sklearn.metrics import (
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score
+)
+
+import numpy as np
 
 from sklearn.ensemble import (
     RandomForestClassifier,
@@ -557,4 +570,304 @@ xgb_result = evaluate_classification_model(
     y_test,
     y_pred_xgb,
     y_prob_xgb
+)
+
+results = pd.DataFrame([
+    lr_result,
+    dt_result,
+    rf_result,
+    gb_result,
+    xgb_result
+])
+
+results = results.sort_values(
+    "F1",
+    ascending=False
+)
+
+# print(results)
+
+# ###############################
+# Regression ####################
+# ###############################
+def evaluate_regression_model(
+    model_name,
+    y_true,
+    y_pred,
+    num_features
+):
+    
+    mae = mean_absolute_error(
+        y_true,
+        y_pred
+    )
+    
+    rmse = np.sqrt(
+        mean_squared_error(
+            y_true,
+            y_pred
+        )
+    )
+    
+    r2 = r2_score(
+        y_true,
+        y_pred
+    )
+    
+    n = len(y_true)
+    p = num_features
+    
+    adjusted_r2 = (
+        1 -
+        ((1 - r2) * (n - 1))
+        / (n - p - 1)
+    )
+    
+    print(f"\n===== {model_name} =====")
+    print("MAE        :", round(mae, 4))
+    print("RMSE       :", round(rmse, 4))
+    print("R²         :", round(r2, 4))
+    print("Adjusted R²:", round(adjusted_r2, 4))
+    
+    return {
+        "Model": model_name,
+        "MAE": mae,
+        "RMSE": rmse,
+        "R2": r2,
+        "Adjusted_R2": adjusted_r2
+    }
+
+X_reg = df.drop(
+    columns=[
+        "Future_Price_5Y",
+        "Good_Investment",
+        "ID"
+    ],
+    errors="ignore"
+)
+
+y_reg = df["Future_Price_5Y"]
+
+linear_model = Pipeline(
+    steps=[
+        ("preprocessor", reg_preprocessor),
+        ("model", LinearRegression())
+    ]
+)
+
+numerical_features_reg = X_reg.select_dtypes(
+    include=["int64", "float64"]
+).columns.tolist()
+
+categorical_features_reg = X_reg.select_dtypes(
+    include=["object"]
+).columns.tolist()
+
+# print("Numerical:")
+# print(numerical_features_reg)
+
+# print("\nCategorical:")
+# print(categorical_features_reg)
+
+X_train_reg, X_test_reg, y_train_reg, y_test_reg = train_test_split(
+    X_reg,
+    y_reg,
+    test_size=0.20,
+    random_state=42
+)
+
+# print(X_train_reg.shape)
+# print(X_test_reg.shape)
+
+reg_preprocessor = ColumnTransformer(
+    transformers=[
+        (
+            "num",
+            StandardScaler(),
+            numerical_features_reg
+        ),
+        (
+            "cat",
+            OneHotEncoder(
+                handle_unknown="ignore"
+            ),
+            categorical_features_reg
+        )
+    ]
+)
+
+linear_model.fit(
+    X_train_reg,
+    y_train_reg
+)
+
+y_pred_linear = linear_model.predict(
+    X_test_reg
+)
+
+# Ridge
+ridge_model = Pipeline(
+    steps=[
+        ("preprocessor", reg_preprocessor),
+        (
+            "model",
+            Ridge(alpha=1.0)
+        )
+    ]
+)
+
+ridge_model.fit(
+    X_train_reg,
+    y_train_reg
+)
+
+y_pred_ridge = ridge_model.predict(
+    X_test_reg
+)
+
+# Decision Tree Regressor
+dt_reg_model = Pipeline(
+    steps=[
+        ("preprocessor", reg_preprocessor),
+        (
+            "model",
+            DecisionTreeRegressor(
+                max_depth=10,
+                random_state=42
+            )
+        )
+    ]
+)
+
+dt_reg_model.fit(
+    X_train_reg,
+    y_train_reg
+)
+
+y_pred_dt_reg = dt_reg_model.predict(
+    X_test_reg
+)
+
+# Random Forest Regressor
+rf_reg_model = Pipeline(
+    steps=[
+        ("preprocessor", reg_preprocessor),
+        (
+            "model",
+            RandomForestRegressor(
+                n_estimators=100,
+                max_depth=15,
+                random_state=42,
+                n_jobs=-1
+            )
+        )
+    ]
+)
+
+rf_reg_model.fit(
+    X_train_reg,
+    y_train_reg
+)
+
+y_pred_rf_reg = rf_reg_model.predict(
+    X_test_reg
+)
+
+# Gradient Boosting Regres
+gb_reg_model = Pipeline(
+    steps=[
+        ("preprocessor", reg_preprocessor),
+        (
+            "model",
+            GradientBoostingRegressor(
+                n_estimators=100,
+                learning_rate=0.1,
+                max_depth=3,
+                random_state=42
+            )
+        )
+    ]
+)
+
+gb_reg_model.fit(
+    X_train_reg,
+    y_train_reg
+)
+
+y_pred_gb_reg = gb_reg_model.predict(
+    X_test_reg
+)
+
+# XGBoost Regressor
+xgb_reg_model = Pipeline(
+    steps=[
+        ("preprocessor", reg_preprocessor),
+        (
+            "model",
+            XGBRegressor(
+                n_estimators=100,
+                max_depth=6,
+                learning_rate=0.1,
+                random_state=42,
+                objective="reg:squarederror"
+            )
+        )
+    ]
+)
+
+xgb_reg_model.fit(
+    X_train_reg,
+    y_train_reg
+)
+
+y_pred_xgb_reg = xgb_reg_model.predict(
+    X_test_reg
+)
+
+# RMSE Error
+rmse = np.sqrt(
+    mean_squared_error(
+        y_test_reg,
+        y_pred
+    )
+)
+
+# Linear Regression
+linear_result = evaluate_regression_model(
+    "Linear Regression",
+    y_test_reg,
+    y_pred_linear,
+    len(numerical_features_reg)
+)
+
+# Ridge Regression
+ridge_result = evaluate_regression_model(
+    "Ridge Regression",
+    y_test_reg,
+    y_pred_ridge,
+    len(numerical_features_reg)
+)
+
+# Decision Tree
+ridge_result = evaluate_regression_model(
+    "Ridge Regression",
+    y_test_reg,
+    y_pred_ridge,
+    len(numerical_features_reg)
+)
+
+# Gradient Boosting
+gb_result = evaluate_regression_model(
+    "Gradient Boosting",
+    y_test_reg,
+    y_pred_gb_reg,
+    len(numerical_features_reg)
+)
+
+# XGBoost 
+xgb_result = evaluate_regression_model(
+    "XGBoost",
+    y_test_reg,
+    y_pred_xgb_reg,
+    len(numerical_features_reg)
 )
