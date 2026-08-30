@@ -182,3 +182,53 @@ ownertype_count.plot(kind="bar", figsize=(7,5))
 plt.xlabel('Owner Type')
 plt.ylabel("Property Count")
 plt.show()'''
+
+# 17. How many properties are available under each availability status?
+
+'''availability_status = df["Availability_Status"].value_counts()
+
+# print(availability_status)
+availability_status.plot(
+    kind="bar",
+    figsize=(7, 5)
+)
+
+plt.title("Properties by Availability Status")
+plt.xlabel("Availability Status")
+plt.ylabel("Number of Properties")
+plt.xticks(rotation=0)
+plt.tight_layout()
+plt.show()'''
+
+# 18. Does parking space affect property price?
+'''parking_space = df.groupby("Parking_Space")['Price_in_Lakhs'].mean()
+parking_space.plot(
+    kind="bar",
+    figsize=(8,5)
+)
+plt.title('Parking space vs property price')
+plt.xlabel("Parking Space")
+plt.ylabel("Price in Lakhs")
+plt.show()'''
+
+# 19. How do amenities affect price per sq ft?
+'''amenities = df.groupby("Amenities")["Price_per_SqFt"].mean().head(5)
+amenities.plot(kind="bar", figsize=(8,5))
+plt.title("Amenities vs Price")
+plt.xlabel("Amenities")
+plt.ylabel("Price")
+plt.show()'''
+
+# 20. How does public transport accessibility relate to price per sq ft or investment potential?
+plt.figure(figsize=(8, 5))
+
+plt.scatter(
+    df["Public_Transport_Accessibility"],
+    df["Price_per_SqFt"]
+)
+
+plt.title("Public Transport Accessibility vs Price per SqFt")
+plt.xlabel("Public Transport Accessibility")
+plt.ylabel("Price per SqFt")
+
+plt.show()
