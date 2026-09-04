@@ -2046,135 +2046,135 @@ elif page == "Prediction":
         # Additional details
         # ----------------------------------------------
 
-        with st.expander(
-            "Advanced Property Details"
-        ):
+        # with st.expander(
+        #     "Advanced Property Details"
+        # ):
 
-            col1, col2, col3 = st.columns(3)
+        #     col1, col2, col3 = st.columns(3)
 
-            with col1:
+        #     with col1:
 
-                state_options = sorted(
-                    df["State"]
-                    .dropna()
-                    .astype(str)
-                    .unique()
-                    .tolist()
-                )
+        #         state_options = sorted(
+        #             df["State"]
+        #             .dropna()
+        #             .astype(str)
+        #             .unique()
+        #             .tolist()
+        #         )
 
-                state = st.selectbox(
-                    "State",
-                    state_options,
-                )
+        #         state = st.selectbox(
+        #             "State",
+        #             state_options,
+        #         )
 
-            with col2:
+        #     with col2:
 
-                furnished_options = sorted(
-                    df["Furnished_Status"]
-                    .dropna()
-                    .astype(str)
-                    .unique()
-                    .tolist()
-                )
+        #         furnished_options = sorted(
+        #             df["Furnished_Status"]
+        #             .dropna()
+        #             .astype(str)
+        #             .unique()
+        #             .tolist()
+        #         )
 
-                furnished_status = st.selectbox(
-                    "Furnished Status",
-                    furnished_options,
-                )
+        #         furnished_status = st.selectbox(
+        #             "Furnished Status",
+        #             furnished_options,
+        #         )
 
-            with col3:
+        #     with col3:
 
-                facing_options = sorted(
-                    df["Facing"]
-                    .dropna()
-                    .astype(str)
-                    .unique()
-                    .tolist()
-                )
+        #         facing_options = sorted(
+        #             df["Facing"]
+        #             .dropna()
+        #             .astype(str)
+        #             .unique()
+        #             .tolist()
+        #         )
 
-                facing = st.selectbox(
-                    "Facing",
-                    facing_options,
-                )
+        #         facing = st.selectbox(
+        #             "Facing",
+        #             facing_options,
+        #         )
 
-            col1, col2, col3 = st.columns(3)
+            # col1, col2, col3 = st.columns(3)
 
-            with col1:
+            # with col1:
 
-                year_built = st.number_input(
-                    "Year Built",
-                    min_value=1900,
-                    max_value=CURRENT_YEAR,
-                    value=2020,
-                    step=1,
-                )
+            #     year_built = st.number_input(
+            #         "Year Built",
+            #         min_value=1900,
+            #         max_value=CURRENT_YEAR,
+            #         value=2020,
+            #         step=1,
+            #     )
 
-            with col2:
+            # with col2:
 
-                floor_no = st.number_input(
-                    "Floor Number",
-                    min_value=0,
-                    max_value=200,
-                    value=5,
-                    step=1,
-                )
+            #     floor_no = st.number_input(
+            #         "Floor Number",
+            #         min_value=0,
+            #         max_value=200,
+            #         value=5,
+            #         step=1,
+            #     )
 
-            with col3:
+            # with col3:
 
-                total_floors = st.number_input(
-                    "Total Floors",
-                    min_value=1,
-                    max_value=200,
-                    value=10,
-                    step=1,
-                )
+            #     total_floors = st.number_input(
+            #         "Total Floors",
+            #         min_value=1,
+            #         max_value=200,
+            #         value=10,
+            #         step=1,
+            #     )
 
-            col1, col2, col3 = st.columns(3)
+            # col1, col2, col3 = st.columns(3)
 
-            with col1:
+            # with col1:
 
-                security_options = sorted(
-                    df["Security"]
-                    .dropna()
-                    .astype(str)
-                    .unique()
-                    .tolist()
-                )
+            #     security_options = sorted(
+            #         df["Security"]
+            #         .dropna()
+            #         .astype(str)
+            #         .unique()
+            #         .tolist()
+            #     )
 
-                security = st.selectbox(
-                    "Security",
-                    security_options,
-                )
+            #     security = st.selectbox(
+            #         "Security",
+            #         security_options,
+            #     )
 
-            with col2:
+            # with col2:
 
-                owner_options = sorted(
-                    df["Owner_Type"]
-                    .dropna()
-                    .astype(str)
-                    .unique()
-                    .tolist()
-                )
+            #     owner_options = sorted(
+            #         df["Owner_Type"]
+            #         .dropna()
+            #         .astype(str)
+            #         .unique()
+            #         .tolist()
+            #     )
 
-                owner_type = st.selectbox(
-                    "Owner Type",
-                    owner_options,
-                )
+            #     owner_type = st.selectbox(
+            #         "Owner Type",
+            #         owner_options,
+            #     )
 
-            with col3:
+            # with col3:
 
-                availability_options = sorted(
-                    df["Availability_Status"]
-                    .dropna()
-                    .astype(str)
-                    .unique()
-                    .tolist()
-                )
+            #     availability_options = sorted(
+            #         df["Availability_Status"]
+            #         .dropna()
+            #         .astype(str)
+            #         .unique()
+            #         .tolist()
+            #     )
 
-                availability_status = st.selectbox(
-                    "Availability Status",
-                    availability_options,
-                )
+            #     availability_status = st.selectbox(
+            #         "Availability Status",
+            #         availability_options,
+            #     )
 
             amenities_options = sorted(
                 df["Amenities"]
@@ -2467,7 +2467,7 @@ elif page == "Prediction":
 
         st.write("Input columns:", input_data.columns.tolist())
         st.write("Missing columns:", [col for col in MODEL_FEATURES if col not in input_data.columns])
-        
+
         # ----------------------------------------------------
         # Regression prediction
         # ----------------------------------------------------
